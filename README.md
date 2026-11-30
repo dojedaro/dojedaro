@@ -8,7 +8,7 @@
 
 [Portfolio](https://daniel-ojeda.vercel.app) · [한국어](https://daniel-ojeda.vercel.app/ko) · [LinkedIn](https://www.linkedin.com/in/danielojedar) · d.ojedaro@gmail.com
 
-**Jump to:** [How I build agents](#how-i-build-agents) · [Featured projects](#featured-projects) · [Also built](#also-built) · [Tools and small projects](#tools-and-small-projects) · [More work](#more-work) · [Toolbox](#toolbox)
+**Jump to:** [How I build agents](#how-i-build-agents) · [Production-style systems](#production-style-systems) · [Experiments and evaluations](#experiments-and-evaluations) · [Built with Claude Code](#built-with-claude-code-apps-and-extensions) · [More work](#more-work) · [Toolbox](#toolbox)
 
 **Measured, from saved outputs:**
 - Rolling upgrades and a rollback of an LLM guardrail gateway on Kubernetes: **0 of 2,994** requests failed; with its upstream deliberately killed, the same probe saw 119 of 691 fail ([llm-guardrail-k8s](https://github.com/dojedaro/llm-guardrail-k8s))
@@ -37,49 +37,57 @@ In production at Hopae, a finance agent combines all three: it runs hourly, a ve
 
 The projects below are my public work, built with Claude Code as a pair programmer. I set the questions, the experimental design and the acceptance criteria, and every number comes from saved outputs you can open. My day-job code is private.
 
-### [Fashion catalog vision](https://github.com/dojedaro/fashion-catalog-vision): product attributes, a human-review gate and visual search, full stack · [live demo](https://fashion-catalog-vision.vercel.app/)
+Grouped by what each project is: systems you can run, experiments that answer one question with a measurement, and apps and extensions for Claude itself.
+
+### Production-style systems
+
+#### [Fashion catalog vision](https://github.com/dojedaro/fashion-catalog-vision): product attributes, a human-review gate and visual search, full stack · [live demo](https://fashion-catalog-vision.vercel.app/)
 General vs. fashion-tuned CLIP encoders on 5,999 catalog products (60x80 px). A linear probe labels product type at **91.6%** accuracy; a confidence gate auto-labels **90%** of products by type at **94.8%** precision and sends the rest to a review queue, but misses its target on colour, where blind label audits show part of the "error" is catalog label noise. Finding the same style in another colour within a brand's products: **34.5%** Recall@1 vs. **17.6%** random. Full-size images did not lift the probe. An HNSW index on the full 37,042-item catalog keeps **99.7%** of exact top-10 results at about 0.15 ms per query. FastAPI, ONNX, React, Docker, CI, and every README number traced to a results file.
 `CLIP` `Visual search` `Human-in-the-loop` `FastAPI` `ONNX` `React` `FAISS`
 
-### [LLM guardrail on Kubernetes](https://github.com/dojedaro/llm-guardrail-k8s): deploying an AI-security gateway into a cluster, end to end
+#### [LLM guardrail on Kubernetes](https://github.com/dojedaro/llm-guardrail-k8s): deploying an AI-security gateway into a cluster, end to end
 A deployment lab for a gateway that sits in front of an LLM API, redacts PII and screens prompt injection. Installed with Helm on a 3-node kind cluster and on k3s, with a simulated air-gapped install, default-deny NetworkPolicies proven by a probe that must connect first and then be blocked, and 3 upgrades plus a rollback with **0 of 2,994** requests failed (119 of 691 fail in the negative control). Eight drills (seven injected faults with written diagnoses and one NetworkPolicy enforcement proof), including a Helm 4 field-ownership conflict written up as a customer-style incident report. Weak spots published: on 45 prompts written by an independent reviewer, the first phrase rules flagged 21 of 25 safe prompts and missed 15 of 20 attacks; after narrowing, 3 of 25 and 6 of 20, measured on the same prompts the rules were then tuned to.
 `Kubernetes` `Helm` `k3s` `NetworkPolicy` `Air-gapped install` `AI security`
 
-### [QLoRA maintenance triage](https://github.com/dojedaro/qlora-maintenance-triage): is a fine-tuned LLM worth its GPU on real fault reports?
-Qwen2.5-1.5B fine-tuned with QLoRA to predict which component a metro train needs repaired, from 3,700 real maintenance fault reports with the repair text cut out so the model cannot read the answer. Fine-tuning lifts accuracy from **52%** to **83%** and cuts made-up answers from 12.7% to 0.1%; a TF-IDF baseline scores **85%**, a statistical tie (McNemar p = 0.15), and wins on rare components. Bootstrap intervals, leakage and near-duplicate audits, and an error analysis of why: one symptom often has several valid repairs.
-`QLoRA` `PEFT` `Qwen2.5` `Evaluation` `Industrial data`
-
-### [VLM defect inspection](https://github.com/dojedaro/vlm-defect-inspection): how many defects are caught at 10% false alarms?
-On MVTec AD, a PatchCore-style detector that learns only from good parts reaches AUROC **0.974** and catches 98% / 83% / 100% of defects at 10% false alarms (metal nut / screw / transistor). Qwen2.5-VL-3B zero-shot reaches **0.751** and never says "defective" at its default threshold. Fine-tuned ResNet-18 in between, 3 seeds, same held-out images.
-`Computer vision` `Anomaly detection` `Vision-language models` `PyTorch` `Evaluation`
-
-### [factcheck-agents](https://github.com/dojedaro/factcheck-agents): a multi-agent research team, measured against a single agent · [replay real runs](https://dojedaro.github.io/factcheck-agents/)
-A planner, parallel researchers with web search, a critic and a writer, orchestrated in plain `asyncio` on the Claude API with no agent framework. Code, not a model, checks that every cited URL came from a real search and every citation points to evidence that passed the critic. Budgets, failure isolation, traces, and an eval with a position-swapped judge: the single agent won 3-2, and the README explains why.
-`Python` `asyncio` `Claude API` `Multi-agent` `Evaluation`
-
-### [F1 Graph RAG vs. vector RAG](https://github.com/dojedaro/f1-graphrag): when does a knowledge graph beat vector search? · [explore every run](https://dojedaro.github.io/f1-graphrag/)
-A knowledge graph of 26 Formula 1 seasons with typed tools for a Claude agent, against vector RAG on the same model. On 160 structured questions with answers computed from the data, one-shot vector search scores **55%** (8% on counting); a vector agent that searches in a loop reaches **94%**; the graph agent gets **all 160**, including 40 held-out questions written after the tools existed, at a quarter of the vector agent's cost.
-`Knowledge graphs` `Tool use` `RAG` `Evaluation` `Claude API`
-
-### [Trust Me, It Works](https://github.com/dojedaro/trust-me-it-works): can an AI tell when its own code is wrong?
-Six checking strategies on 12 original "trap" coding tasks, scored by hidden tests the models never see. Self-checking approved wrong code in **4 of 17** cases, a separate, larger checker model in **1 of 20** (small samples, stated with intervals). The coding model never disputed a failing test, even the wrong ones. 144 runs for about $4, with 95% confidence intervals.
-`Evaluation` `Code generation` `Claude API` `Sandboxing` `pytest`
-
-### [Aegis](https://github.com/dojedaro/aegis): AI compliance operations platform · [live demo](https://aegis-web-xi.vercel.app/)
+#### [Aegis](https://github.com/dojedaro/aegis): AI compliance operations platform · [live demo](https://aegis-web-xi.vercel.app/)
 A Claude agent that reviews systems against GDPR, eIDAS 2.0, AML/KYC and the EU AI Act. Its tools do the parts that must be exact: BM25 retrieval over a curated library of 26 article summaries linked to EUR-Lex, deterministic PII scanning, and findings that must cite an article in that library. On 11 author-written cases (one run) it found all 14 planted violations, with no findings on the 2 clean controls. RBAC audit trail, explainable KYC risk scoring, and 80 tests in CI.
 `TypeScript` `Claude tool use` `RAG` `JWT/RBAC` `Vitest` `Playwright`
 
-### Also built
+**Also built**
 - [Say What?](https://github.com/dojedaro/say-what): video Q&A in English, Spanish and Korean with timestamped citations; refuses when retrieval finds nothing. FastAPI, ChromaDB, 4 LLM providers, 62 tests.
-- [MCP-TRADI-WIN](https://github.com/dojedaro/tradiwin-explainable-trading-agents) (Master's thesis): multi-agent crypto forecasting under the Model Context Protocol, where LLMs explain decisions but never make them.
-- [QLoRA vs. LoRA vs. full fine-tuning](https://github.com/dojedaro/qlora-bert-sentiment-classification): all three measured on one GPU. Training only adapters cuts peak memory from 2.32 GB to 1.23 GB at a 0.7-point accuracy cost; the 4-bit part of QLoRA adds no saving on BERT, only a 2x slower prediction.
-- [CarbonMindful](https://github.com/dojedaro/carbonmindful): carbon footprint of AI training runs across regional scenarios; the paper is accepted at the International Journal of Environment and Waste Management.
 - [LangGraph competitive-intelligence agent](https://github.com/dojedaro/langgraph-competitive-intelligence-agent): a Claude agent that maps nearby competitors with the Google Places API and writes a business report.
 
-### Tools and small projects
-- [Puente](https://github.com/dojedaro/puente-translator) · [demo](https://dojedaro.github.io/puente-translator/): a live interpreter for Korean, English and Spanish that answers at the speaker's formality level (존댓말/반말, usted/tú). In a 60-case eval (one run, grader fixed after the first results; both scores published), casual replies came out right 7 of 7 with the formality instructions and 4 of 7 without. The demo is a scripted sample; live translation runs inside claude.ai.
-- [shiba-cheer](https://github.com/dojedaro/shiba-cheer): a Claude Code plugin for Windows. When a reply takes 30 seconds or longer, a cartoon Shiba Inu pops up with a one-line summary, so you can tell which of several sessions finished.
+### Experiments and evaluations
 
+#### [F1 Graph RAG vs. vector RAG](https://github.com/dojedaro/f1-graphrag): when does a knowledge graph beat vector search? · [explore every run](https://dojedaro.github.io/f1-graphrag/)
+A knowledge graph of 26 Formula 1 seasons with typed tools for a Claude agent, against vector RAG on the same model. On 160 structured questions with answers computed from the data, one-shot vector search scores **55%** (8% on counting); a vector agent that searches in a loop reaches **94%**; the graph agent gets **all 160**, including 40 held-out questions written after the tools existed, at a quarter of the vector agent's cost.
+`Knowledge graphs` `Tool use` `RAG` `Evaluation` `Claude API`
+
+#### [Trust Me, It Works](https://github.com/dojedaro/trust-me-it-works): can an AI tell when its own code is wrong?
+Six checking strategies on 12 original "trap" coding tasks, scored by hidden tests the models never see. Self-checking approved wrong code in **4 of 17** cases, a separate, larger checker model in **1 of 20** (small samples, stated with intervals). The coding model never disputed a failing test, even the wrong ones. 144 runs for about $4, with 95% confidence intervals.
+`Evaluation` `Code generation` `Claude API` `Sandboxing` `pytest`
+
+#### [factcheck-agents](https://github.com/dojedaro/factcheck-agents): a multi-agent research team, measured against a single agent · [replay real runs](https://dojedaro.github.io/factcheck-agents/)
+A planner, parallel researchers with web search, a critic and a writer, orchestrated in plain `asyncio` on the Claude API with no agent framework. Code, not a model, checks that every cited URL came from a real search and every citation points to evidence that passed the critic. Budgets, failure isolation, traces, and an eval with a position-swapped judge: the single agent won 3-2, and the README explains why.
+`Python` `asyncio` `Claude API` `Multi-agent` `Evaluation`
+
+#### [QLoRA maintenance triage](https://github.com/dojedaro/qlora-maintenance-triage): is a fine-tuned LLM worth its GPU on real fault reports?
+Qwen2.5-1.5B fine-tuned with QLoRA to predict which component a metro train needs repaired, from 3,700 real maintenance fault reports with the repair text cut out so the model cannot read the answer. Fine-tuning lifts accuracy from **52%** to **83%** and cuts made-up answers from 12.7% to 0.1%; a TF-IDF baseline scores **85%**, a statistical tie (McNemar p = 0.15), and wins on rare components. Bootstrap intervals, leakage and near-duplicate audits, and an error analysis of why: one symptom often has several valid repairs.
+`QLoRA` `PEFT` `Qwen2.5` `Evaluation` `Industrial data`
+
+#### [VLM defect inspection](https://github.com/dojedaro/vlm-defect-inspection): how many defects are caught at 10% false alarms?
+On MVTec AD, a PatchCore-style detector that learns only from good parts reaches AUROC **0.974** and catches 98% / 83% / 100% of defects at 10% false alarms (metal nut / screw / transistor). Qwen2.5-VL-3B zero-shot reaches **0.751** and never says "defective" at its default threshold. Fine-tuned ResNet-18 in between, 3 seeds, same held-out images.
+`Computer vision` `Anomaly detection` `Vision-language models` `PyTorch` `Evaluation`
+
+**Also measured**
+- [QLoRA vs. LoRA vs. full fine-tuning](https://github.com/dojedaro/qlora-bert-sentiment-classification): all three measured on one GPU. Training only adapters cuts peak memory from 2.32 GB to 1.23 GB at a 0.7-point accuracy cost; the 4-bit part of QLoRA adds no saving on BERT, only a 2x slower prediction.
+- [CarbonMindful](https://github.com/dojedaro/carbonmindful): carbon footprint of AI training runs across regional scenarios; the paper is accepted at the International Journal of Environment and Waste Management.
+- [MCP-TRADI-WIN](https://github.com/dojedaro/tradiwin-explainable-trading-agents) (Master's thesis): multi-agent crypto forecasting under the Model Context Protocol, where LLMs explain decisions but never make them.
+
+### Built with Claude Code: apps and extensions
+Things that run inside Claude or extend it, rather than calling it from outside.
+- [Puente](https://github.com/dojedaro/puente-translator) · [demo](https://dojedaro.github.io/puente-translator/): a live interpreter for Korean, English and Spanish that answers at the speaker's formality level (존댓말/반말, usted/tú). In a 60-case eval (one run, grader fixed after the first results; both scores published), casual replies came out right 7 of 7 with the formality instructions and 4 of 7 without. It runs as a Claude artifact on the viewer's Claude plan, with no server or API key, and installs as a desktop app from the Claude desktop app; the public demo is a scripted sample.
+- [shiba-cheer](https://github.com/dojedaro/shiba-cheer): a Claude Code plugin for Windows. When a reply takes 30 seconds or longer, a cartoon Shiba Inu pops up with a one-line summary, so you can tell which of several sessions finished.
 ### What measuring taught me
 - **A model's own "looks good" is not a quality gate.** Self-review approved wrong code in 4 of 17 cases; a separate, larger model did in 1 of 20 ([trust-me-it-works](https://github.com/dojedaro/trust-me-it-works)).
 - **A team of agents lost to one agent** (with the team's follow-up round off), on coverage rather than accuracy ([factcheck-agents](https://github.com/dojedaro/factcheck-agents#does-the-team-beat-one-agent)).
