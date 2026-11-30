@@ -54,6 +54,7 @@ A Claude agent that reviews systems against GDPR, eIDAS 2.0, AML/KYC and the EU 
 `TypeScript` `Claude tool use` `RAG` `JWT/RBAC` `Vitest` `Playwright`
 
 **Also built**
+- [n8n lead triage](https://github.com/dojedaro/n8n-lead-triage): an n8n workflow that routes inbound sales leads. Claude reads the form and the company homepage and returns schema-checked signals; fixed rules the growth team owns pick the route (sales now, nurture, support, disqualify, human review), and every failure goes to a human. On 36 synthetic test leads I wrote (3 runs each), it routed all 108 correctly against 75% for keyword rules; both Claude models tested hit that ceiling, so the set can't separate them. End-to-end CI runs the real n8n image. [Docs for reviewers](https://github.com/dojedaro/n8n-lead-triage/tree/main/docs).
 - [Say What?](https://github.com/dojedaro/say-what): video Q&A in English, Spanish and Korean with timestamped citations; refuses when retrieval finds nothing. FastAPI, ChromaDB, 4 LLM providers, 62 tests.
 - [LangGraph competitive-intelligence agent](https://github.com/dojedaro/langgraph-competitive-intelligence-agent): a Claude agent that maps nearby competitors with the Google Places API and writes a business report.
 
@@ -126,7 +127,7 @@ Things that run inside Claude or extend it, rather than calling it from outside.
 **LLMs and agents:** Claude, OpenAI and Gemini APIs · context, loop and harness engineering · tool use · LangGraph · CrewAI · AutoGen · LangChain · LlamaIndex · MCP
 **Retrieval and evaluation:** knowledge graphs (NetworkX) · ChromaDB · FAISS · BM25 · reranking · Precision@K · position-swapped LLM judges · confidence intervals
 **ML:** PyTorch · TensorFlow/Keras · Hugging Face Transformers/PEFT/tokenizers · QLoRA · scikit-learn · XGBoost · LightGBM · SHAP/LIME · Whisper
-**Engineering:** Python · TypeScript · FastAPI · Express · SQL · Docker · Kubernetes (kind) · Helm · GitHub Actions · pytest/Vitest
+**Engineering:** Python · TypeScript · FastAPI · Express · SQL · n8n · Docker · Kubernetes (kind) · Helm · GitHub Actions · pytest/Vitest
 
 ---
 
