@@ -8,14 +8,15 @@
 
 [Portfolio](https://daniel-ojeda.vercel.app) · [한국어](https://daniel-ojeda.vercel.app/ko) · [LinkedIn](https://www.linkedin.com/in/danielojedar) · d.ojedaro@gmail.com
 
-**Jump to:** [How I build agents](#how-i-build-agents) · [Production-style systems](#production-style-systems) · [Experiments and evaluations](#experiments-and-evaluations) · [Built with Claude Code](#built-with-claude-code-apps-and-extensions) · [More work](#more-work) · [Toolbox](#toolbox)
-
 **Measured, from saved outputs:**
 - Rolling upgrades and a rollback of an LLM guardrail gateway on Kubernetes: **0 of 2,994** requests failed; with its upstream deliberately killed, the same probe saw 119 of 691 fail ([llm-guardrail-k8s](https://github.com/dojedaro/llm-guardrail-k8s))
 - Same model, three retrieval designs, 160 questions: one-shot vector RAG **55%**, a vector-search agent **94%**, knowledge-graph tools **100%** ([F1](https://github.com/dojedaro/f1-graphrag))
 - A model checking its own code approved wrong code in **4 of 17** cases; a separate, larger checker in **1 of 20** (small samples, intervals overlap) ([Trust Me](https://github.com/dojedaro/trust-me-it-works))
 - A fine-tuned 1.5B LLM scored **83%** and TF-IDF **85%**, reported as a tie ([QLoRA triage](https://github.com/dojedaro/qlora-maintenance-triage))
 - On 5 questions, a team of agents lost **3-2** to a single agent that cost 30% less ([factcheck-agents](https://github.com/dojedaro/factcheck-agents))
+
+
+**Jump to:** [How I build agents](#how-i-build-agents) · [Production-style systems](#production-style-systems) · [Experiments and evaluations](#experiments-and-evaluations) · [Built with Claude Code](#built-with-claude-code-apps-and-extensions) · [Earlier work](#more-work) · [Toolbox](#toolbox)
 
 ---
 
@@ -87,6 +88,7 @@ On MVTec AD, a PatchCore-style detector that learns only from good parts reaches
 
 ### Built with Claude Code: apps and extensions
 Things that run inside Claude or extend it, rather than calling it from outside.
+- [Matter Desk](https://github.com/dojedaro/graph-matter-mcp): a read-only MCP connector for Microsoft 365 matter files with an audit log; tested in mock mode only on a synthetic matter (229 tests); never run against a live Microsoft account.
 - [Puente](https://github.com/dojedaro/puente-translator) · [demo](https://dojedaro.github.io/puente-translator/): a live interpreter for Korean, English and Spanish that answers at the speaker's formality level (존댓말/반말, usted/tú). In a 60-case eval (one run, grader fixed after the first results; both scores published), casual replies came out right 7 of 7 with the formality instructions and 4 of 7 without. It runs as a Claude artifact on the viewer's Claude plan, with no server or API key, and installs as a desktop app from the Claude desktop app; the public demo is a scripted sample.
 - [shiba-cheer](https://github.com/dojedaro/shiba-cheer): a Claude Code plugin for Windows. When a reply takes 30 seconds or longer, a cartoon Shiba Inu pops up with a one-line summary, so you can tell which of several sessions finished.
 ### What measuring taught me
@@ -98,26 +100,20 @@ Things that run inside Claude or extend it, rather than calling it from outside.
 
 <a name="more-work"></a>
 <details>
-<summary><b>More work</b>: RAG series, multimodal, audio ML, classical ML</summary>
+<summary><b>Earlier work</b> (kept for reference): RAG series, multi-agent frameworks, audio ML, classical ML</summary>
 
 **RAG techniques series:** each repo explores one approach
-- [Strict PDF QA](https://github.com/dojedaro/strict-pdf-question-answering): document-only answers that resist hallucination
 - [10-K retrieval evaluation](https://github.com/dojedaro/coca-cola-10k-retrieval-evaluation): SEC filings, reranking, Precision@K
 - [Policy QA evaluation](https://github.com/dojedaro/openai-rag-policy-qa-evaluation): LlamaParse + ChromaDB with model comparisons
 - [PDF RAG + ReAct agent](https://github.com/dojedaro/pdf-rag-react-agent-langchain): FAISS retrieval plus tool reasoning
 - [Research-paper RAG](https://github.com/dojedaro/research-paper-rag-qa-system): hybrid BM25 + semantic retrieval
-- [Claude PDF chatbot](https://github.com/dojedaro/claude-pdf-rag-chatbot): grounded answers with sources · [live demo](https://claude-pdf-rag-chatbot.streamlit.app/)
 
-**Agents and multimodal**
-- [Prompt engineering: zero-, one- and few-shot evaluation](https://github.com/dojedaro/prompt-engineering-few-shot-learning)
+**Multi-agent frameworks**
 - [CrewAI multi-agent workflows](https://github.com/dojedaro/crewai-claude-multiagent-workflows) · [AutoGen agents on Claude for EDA](https://github.com/dojedaro/autogen-claude-eda-agents)
-- [Multimodal Claude chatbot](https://github.com/dojedaro/multimodal-claude-chatbot) · [live demo](https://multimodal-claude-chatbot.streamlit.app/)
-- [Video → text pipeline (ASR + OCR)](https://github.com/dojedaro/multimodal-media-to-text-pipeline)
 
 **ML and deep learning**
 - [BPE tokenizer from scratch on WikiText-2](https://github.com/dojedaro/bpe-tokenizer-from-scratch) · [Explainable AI with SHAP and LIME](https://github.com/dojedaro/explainable-ai-shap-lime) · [Bankruptcy prediction on imbalanced data](https://github.com/dojedaro/bankruptcy-prediction-imbalanced-classification)
 - [Audio event classification (CNNs)](https://github.com/dojedaro/audio-event-classification) · [Transfer learning for audio anomaly detection](https://github.com/dojedaro/transfer-learning-audio-anomaly-detection)
-- [NYC taxi trip duration (LightGBM)](https://github.com/dojedaro/nyc-taxi-trip-duration-analysis-and-prediction)
 </details>
 
 ---
