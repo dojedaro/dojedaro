@@ -9,6 +9,7 @@
 [Portfolio](https://daniel-ojeda.vercel.app) · [한국어](https://daniel-ojeda.vercel.app/ko) · [LinkedIn](https://www.linkedin.com/in/danielojedar) · d.ojedaro@gmail.com
 
 **Measured, from saved outputs:**
+- In a simulated delivery marketplace, a standard customer A/B test overstated a fee cut's order lift by **37%** (+11.9% vs. a true +8.7%) and missed a 3-minute delivery slowdown; a city-wide switchback recovered both ([delivery-experiments](https://github.com/dojedaro/delivery-experiments))
 - Rolling upgrades and a rollback of an LLM guardrail gateway on Kubernetes: **0 of 2,994** requests failed; with its upstream deliberately killed, the same probe saw 119 of 691 fail ([llm-guardrail-k8s](https://github.com/dojedaro/llm-guardrail-k8s))
 - Same model, three retrieval designs, 160 questions: one-shot vector RAG **55%**, a vector-search agent **94%**, knowledge-graph tools **100%** ([F1](https://github.com/dojedaro/f1-graphrag))
 - A model checking its own code approved wrong code in **4 of 17** cases; a separate, larger checker in **1 of 20** (small samples, intervals overlap) ([Trust Me](https://github.com/dojedaro/trust-me-it-works))
@@ -60,6 +61,10 @@ A Claude agent that reviews systems against GDPR, eIDAS 2.0, AML/KYC and the EU 
 - [LangGraph competitive-intelligence agent](https://github.com/dojedaro/langgraph-competitive-intelligence-agent): a Claude agent that maps nearby competitors with the Google Places API and writes a business report.
 
 ### Experiments and evaluations
+
+#### [Delivery experiments](https://github.com/dojedaro/delivery-experiments): which A/B test design gives the right answer in a food-delivery marketplace?
+A simulated delivery city where customers share the same couriers, so the true effect of a change is known. Over hundreds of runs, a customer-randomized A/B test overstated a 1,000 KRW fee cut's order lift by **37%** (+11.9% vs. +8.7%) and missed its +3-minute delivery cost; for courier batching it got the sign wrong. A city-wide switchback recovered both on average, but its intervals under-cover and it needs 5 to 10 weeks to be conclusive, all stated in the README. CUPED, cluster-robust and randomization-inference intervals, sequential tests, a sensitivity sweep and a ship/no-ship memo. Synthetic data, 43 tests, CI.
+`A/B testing` `Causal inference` `Switchback` `CUPED` `Sequential testing` `Python`
 
 #### [F1 Graph RAG vs. vector RAG](https://github.com/dojedaro/f1-graphrag): when does a knowledge graph beat vector search? · [explore every run](https://dojedaro.github.io/f1-graphrag/)
 A knowledge graph of 26 Formula 1 seasons with typed tools for a Claude agent, against vector RAG on the same model. On 160 structured questions with answers computed from the data, one-shot vector search scores **55%** (8% on counting); a vector agent that searches in a loop reaches **94%**; the graph agent gets **all 160**, including 40 held-out questions written after the tools existed, at a quarter of the vector agent's cost.
