@@ -9,6 +9,7 @@
 [Portfolio](https://daniel-ojeda.vercel.app) · [한국어](https://daniel-ojeda.vercel.app/ko) · [LinkedIn](https://www.linkedin.com/in/danielojedar) · d.ojedaro@gmail.com
 
 **Measured, from saved outputs:**
+- An AI character's long-term memory, tested on 8 unseen synthetic people: **24 of 24** facts recalled when asked in different words (first version: 11 of 24), equal to pasting the full chat history at about half the prompt ([Onsae](https://github.com/dojedaro/onsae-memory-agent))
 - Rolling upgrades and a rollback of an LLM guardrail gateway on Kubernetes: **0 of 2,994** requests failed; with its upstream deliberately killed, the same probe saw 119 of 691 fail ([llm-guardrail-k8s](https://github.com/dojedaro/llm-guardrail-k8s))
 - Same model, three retrieval designs, 160 questions: one-shot vector RAG **55%**, a vector-search agent **94%**, knowledge-graph tools **100%** ([F1](https://github.com/dojedaro/f1-graphrag))
 - A model checking its own code approved wrong code in **4 of 17** cases; a separate, larger checker in **1 of 20** (small samples, intervals overlap) ([Trust Me](https://github.com/dojedaro/trust-me-it-works))
@@ -60,6 +61,10 @@ A Claude agent that reviews systems against GDPR, eIDAS 2.0, AML/KYC and the EU 
 - [LangGraph competitive-intelligence agent](https://github.com/dojedaro/langgraph-competitive-intelligence-agent): a Claude agent that maps nearby competitors with the Google Places API and writes a business report.
 
 ### Experiments and evaluations
+
+#### [Onsae](https://github.com/dojedaro/onsae-memory-agent): an AI singer-songwriter that remembers a fan for a month · [watch the recorded month](https://dojedaro.github.io/onsae-memory-agent/)
+A fictional AI artist with long-term memory. Every memory must quote the fan's own words, checked in code, and can be corrected or deleted on screen; closeness, mood and Korean speech level (존댓말 to 반말, only after the fan agrees) follow fixed rules. On 8 synthetic people written by a different model after the engine was frozen, it recalled **24 of 24** facts asked in different words (first version: 11 of 24), the same as pasting the full chat history at about half the prompt. A blind judge told the relationship stages apart 55% of the time (chance: 50%) until each stage got concrete permissions, then **80%**. Model-graded; no human ratings yet.
+`Memory systems` `Context engineering` `Evaluation` `Python` `FastAPI` `Claude`
 
 #### [F1 Graph RAG vs. vector RAG](https://github.com/dojedaro/f1-graphrag): when does a knowledge graph beat vector search? · [explore every run](https://dojedaro.github.io/f1-graphrag/)
 A knowledge graph of 26 Formula 1 seasons with typed tools for a Claude agent, against vector RAG on the same model. On 160 structured questions with answers computed from the data, one-shot vector search scores **55%** (8% on counting); a vector agent that searches in a loop reaches **94%**; the graph agent gets **all 160**, including 40 held-out questions written after the tools existed, at a quarter of the vector agent's cost.
